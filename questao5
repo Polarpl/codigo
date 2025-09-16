@@ -1,0 +1,55 @@
+#include <stdio.h>
+#include <math.h>
+#include <locale.h>
+
+struct Ponto {
+
+    float x;
+    float y;
+
+};
+
+int main() {
+
+    setlocale(LC_ALL, "Portuguese_Brazil");
+
+int n;
+float calculo, distante = 0;
+
+//Pergunta ao usuario quantos pontos ele quer colocar
+printf("Numero de pontos: "); 
+scanf("%i", &n);
+
+//Cria um vetor com 2 espaços
+struct Ponto a[2];
+//cria uma variavel que armazena um dado
+struct Ponto origem;
+
+// Pede ao usuario para digitar 2 coordenadas
+for(int i = 0; i < n; i++) {
+
+    printf("Digite ponto %i (x y): ", i+1);
+    scanf("%f %f", &a[i].x, &a[i].y);
+}
+
+//Realiza os calculos para ver a maior distancia e quais coordenadas foram
+for (int i = 0; i < n; i++) {
+
+    calculo = sqrt(pow(a[i].x,2) + pow(a[i].y,2));
+
+    if (distante < calculo) {
+
+        origem = a[i];
+        distante = calculo;
+    }
+
+}
+
+//Mostra para o usuario o resultado
+printf("\nPonto mais distante da origem: (%.1f, %.1f)", origem.x, origem.y);
+printf("\nDistância: %.2f", distante);
+
+    
+
+return 0;
+}
